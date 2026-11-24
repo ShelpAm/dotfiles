@@ -19,13 +19,24 @@ hl.workspace_rule({
     default = true,
 })
 
--- Force WeChat to workspace 3 (same as QQ)
+hl.window_rule({
+    name      = "chatgpt-workspace",
+    match     = { class = "^chatgpt$" },
+    workspace = "3 silent",
+})
+
+hl.window_rule({
+    name      = "qq-workspace",
+    match     = { class = "^QQ$" },
+    workspace = "5 silent",
+})
+
 -- Flatpak + XWayland breaks exec_cmd's workspace tracking,
--- so we catch it by window class instead.
+-- so we catch WeChat by window class instead.
 hl.window_rule({
     name      = "wechat-workspace",
     match     = { class = "^wechat$" },
-    workspace = "3 silent",
+    workspace = "5 silent",
 })
 
 
