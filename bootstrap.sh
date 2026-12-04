@@ -22,6 +22,7 @@ PACKAGES=(
     xdg-user-dirs
     zsh
     services
+    swaync
 )
 
 mkdir -p "${DOTFILES_DIR}" "${TARGET_DIR}"

@@ -1,7 +1,7 @@
 [user]
 	name = ShelpAm
 	email = shelpam@outlook.com
-	signingkey = /home/shelpam/.ssh/id_ed25519.pub
+	signingkey = AA4140666CD7D50E
 [commit]
 	gpgsign = true
 [core]
@@ -26,9 +26,6 @@
     cmd = kitten diff $LOCAL $REMOTE
 [rerere]
 	enabled = true
-[gpg]
-	format = ssh
-	program = ssh
 [gpg "ssh"]
 	allowedSignersFile = /home/shelpam/.ssh/allowed_signers
 [tag]
@@ -38,12 +35,19 @@
 	repo = /home/shelpam/Documents/projects/little-sb
 	repo = /home/shelpam/Documents/notes/computer-organization
 	repo = /home/shelpam/Documents/projects/homework-collection
+	repo = /home/shelpam/Projects/lc1
 [credential]
 	helper = /usr/libexec/git-core/git-credential-libsecret
 [push]
-	autoSetupRemove = true
+	autoSetupRemote = true
 [filter "lfs"]
 	smudge = git-lfs smudge -- %f
 	process = git-lfs filter-process
 	required = true
 	clean = git-lfs clean -- %f
+[includeIf "hasconfig:remote.*.url:*://gitlab*.myhexin.com/**"]
+	path = myhexin.inc
+[includeIf "hasconfig:remote.*.url:ssh://git@gitlab*.myhexin.com:*/**"]
+	path = myhexin.inc
+[includeIf "hasconfig:remote.*.url:git@gitlab*.myhexin.com:*/**"]
+	path = myhexin.inc

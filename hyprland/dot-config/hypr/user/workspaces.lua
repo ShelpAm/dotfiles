@@ -20,6 +20,12 @@ hl.workspace_rule({
 })
 
 hl.window_rule({
+    name      = "brave-workspace",
+    match     = { class = "^brave-origin$" },
+    workspace = "2 silent",
+})
+
+hl.window_rule({
     name      = "chatgpt-workspace",
     match     = { class = "^chatgpt$" },
     workspace = "3 silent",

@@ -9,7 +9,7 @@ CompileFlags:                     # Tweak the parse settings
 
 Index:
   Background: Build      # Enable background indexing of these files.
-  StandardLibrary: false # Eargerly indexing STL
+  StandardLibrary: true  # Eargerly indexing STL
 
 Style:
   AngledHeaders: 
@@ -17,6 +17,7 @@ Style:
     - 3rdparty/.*
 
 Diagnostics:
+  Suppress:
   ClangTidy:
     Add:
       - bugprone-*
@@ -34,17 +35,23 @@ Diagnostics:
       # - cppcoreguidelines-pro-bounds-constant-array-index
       # - readability-qualified-auto
       # - readability-isolate-declaration
-      - cppcoreguidelines-init-variables
+      # - cppcoreguidelines-init-variables # Only useful for competitive programming
       - cppcoreguidelines-avoid-do-while
-      - cppcoreguidelines-avoid-magic-numbers
+      - cppcoreguidelines-avoid-magic-numbers # hard to enforce
       # - cppcoreguidelines-macro-usage
       # - modernize-use-std-print
       - modernize-use-emplace # This decreases compilation speed and makes diagnostics harder to read.
       - modernize-use-trailing-return-type # This is ugly.
-      - modernize-use-nodiscard # Use `nodiscard` when it's really necessary, or it'll be too verbose. 
+      - modernize-use-nodiscard # Use `nodiscard` when it's really necessary, or it'll be too verbose.
                                 # See https://github.com/isocpp/CppCoreGuidelines/issues/2109
       - readability-braces-around-statements # Allows for short `if`, `while`, and etc.
-    CheckOptions:
+
+      # Vexing
+      - cppcoreguidelines-pro-bounds-avoid-unchecked-container-access
+      - cppcoreguidelines-pro-bounds-constant-array-index
+      - cppcoreguidelines-pro-bounds-pointer-arithmetic
+      - readability-math-missing-parentheses
+    # CheckOptions:
       # This should be put in `project/.clangd` file, not in user config.
       # readability-identifier-naming.VariableCase: lower_case
       # readability-identifier-naming.ClassCase: CamelCase
@@ -62,8 +69,11 @@ Diagnostics:
     AnalyzeAngledIncludes: No
 
 Completion:
-  AllScopes: No
+  AllScopes: Yes
   ArgumentLists: FullPlaceholders
+  HeaderInsertion: Never
+  CodePatterns: All
+  MacroFilter: ExactPrefix
 
 InlayHints:
   BlockEnd: false

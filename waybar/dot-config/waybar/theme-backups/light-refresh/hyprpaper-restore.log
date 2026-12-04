@@ -1,0 +1,5 @@
+[1;32mDEBUG [0m]: Welcome to hyprpaper!
+built from commit  ()
+[1;31mERR [0m]: Failed to resolve path : empty path
+[1;32mDEBUG [0m]: Found 1 output(s)
+[1;32mDEBUG [0m]: Monitor eDP-1 has no target: no wp will be created

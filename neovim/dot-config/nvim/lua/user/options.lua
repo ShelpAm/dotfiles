@@ -9,16 +9,23 @@ opt.autoread = true
 opt.autowrite = false    -- Disable auto write
 opt.autowriteall = false -- Disable auto write all the files
 opt.background = 'light'
-opt.binary = true
+-- opt.binary = true          -- Binary file edition
 opt.clipboard = 'unnamedplus' -- Synchronize with system clipboard
 -- opt.colorcolumn = { '+0' }
 opt.cmdheight = 1
 opt.completeopt = 'menu,menuone,noselect'
-opt.conceallevel = 0           -- Don't hide any symbol
-opt.confirm = false            -- Confirm to save changes before exiting modified buffer
-opt.cursorcolumn = false       -- Disable highlighting of the current column
-opt.cursorline = true          -- Enable highlighting of the current line
+opt.conceallevel = 0     -- Don't hide any symbol
+opt.confirm = false      -- Confirm to save changes before exiting modified buffer
+opt.cursorcolumn = false -- Disable highlighting of the current column
+opt.cursorline = true    -- Enable highlighting of the current line
 opt.encoding = 'utf-8'
+opt.fileencodings = {
+    "ucs-bom",
+    "utf-8",
+    "gb18030",
+    "gbk",
+    "latin1",
+}
 opt.formatoptions = 'jcroqlnt' -- tcqj
 opt.grepformat = '%f:%l:%c:%m'
 opt.grepprg = 'rg --vimgrep'

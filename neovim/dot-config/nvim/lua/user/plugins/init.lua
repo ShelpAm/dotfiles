@@ -122,7 +122,7 @@ require('lazy').setup({
         -- Now turned off to cooperate with `vim.pack`
 
         rtp = {
-            reset = true, -- reset the runtime path to $VIMRUNTIME and your config directory
+            reset = false, -- preserve runtime paths added by vim.pack
             ---@type string[]
             paths = {},   -- add any custom paths here that you want to includes in the rtp
             ---@type string[] list any plugins you want to disable here

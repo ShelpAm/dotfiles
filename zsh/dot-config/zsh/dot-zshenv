@@ -27,6 +27,7 @@ export HYPRSHOT_DIR="$(xdg-user-dir SCREENSHOTS)"
 
 # GOLANG
 export GOPATH="${XDG_DATA_HOME}/go"
+export GOPROXY=https://goproxy.cn,direct
 
 # PYTHON
 # export PYTHONSTARTUP="${XDG_DATA_HOME}/python/startup.py"
@@ -36,7 +37,7 @@ export PYTHONPYCACHEPREFIX="${XDG_CACHE_HOME}/python"
 export PYTHONHISTFILE="${XDG_STATE_HOME}/python/history"
 
 # Java
-export JAVA_HOME="/usr/lib/jvm/java-21-openjdk/"
+export JAVA_HOME="/usr/lib/jvm/java-latest-openjdk/"
 
 # WGET
 export WGETRC="${XDG_CONFIG_HOME}/wget/wgetrc"
@@ -117,12 +118,27 @@ source "/home/shelpam/.local/opt/emsdk/emsdk_env.sh" > /dev/null 2>&1 # Silence 
 export GEM_HOME="$XDG_DATA_HOME/gems"
 
 
+
+###################################
+###        WORK IN THS          ###
+[[ -r "$XDG_CONFIG_HOME/zsh-secrets.zsh" ]] && source "$XDG_CONFIG_HOME/zsh-secrets.zsh"
+export CONFLUENCE_URL=https://cf.myhexin.com
+export HEXIN_JIRA_BASE_URL=https://jira.myhexin.com
+
+
+
+
+# PNPM (global bin dir)
+export PNPM_HOME="$XDG_DATA_HOME/pnpm"
+
 typeset -U path
 path=($path \
     ~/.local/bin \
+    $PNPM_HOME \
     ~/.local/share/python/bin \
     ~/.cargo/bin \
     ~/.local/opt/gradle-8.12.1/bin \
+    ~/.local/opt/ollama/bin/ \
     /opt/pt \
     $GEM_HOME/bin \
 )

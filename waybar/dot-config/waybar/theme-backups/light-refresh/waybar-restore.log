@@ -1,0 +1,16 @@
+[2026-10-24 13:21:03.584] [info] Using configuration file /home/shelpam/.config/waybar/config.jsonc
+[2026-10-24 13:21:03.588] [info] Using CSS file /home/shelpam/.config/waybar/style.css
+[2026-10-24 13:21:03.592] [info] Hyprland IPC starting
+[2026-10-24 13:21:03.592] [info] Loading persistent workspaces from Waybar config
+[2026-10-24 13:21:03.593] [info] Loading persistent workspaces from Hyprland workspace rules
+Full
+[2026-10-24 13:21:03.719] [info] Bar configured (width: 1600, height: 34) for output: eDP-1
+[2026-10-24 13:21:03.721] [error] Item '': No icon name or pixmap given.
+Full
+Full
+[2026-10-24 13:21:05.735] [info] Hyprland config reloaded, reinitializing hyprland/workspaces module...
+[2026-10-24 13:21:05.742] [info] Loading persistent workspaces from Waybar config
+[2026-10-24 13:21:05.742] [info] Loading persistent workspaces from Hyprland workspace rules
+[2026-10-24 13:21:05.746] [info] Hyprland config reloaded, reinitializing hyprland/workspaces module...
+[2026-10-24 13:21:05.747] [info] Loading persistent workspaces from Waybar config
+[2026-10-24 13:21:05.747] [info] Loading persistent workspaces from Hyprland workspace rules

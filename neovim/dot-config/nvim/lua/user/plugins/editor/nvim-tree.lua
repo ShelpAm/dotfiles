@@ -1,7 +1,7 @@
 return {
     {
         "nvim-tree/nvim-tree.lua",
-        -- enabled = false,
+        enabled = false,
         version = "*",
         lazy = false,
         dependencies = {
@@ -50,8 +50,8 @@ return {
                     open_win_config = {
                         relative = "editor",
                         border = "rounded",
-                        width = 30,
-                        height = 30,
+                        width = 40,
+                        height = 40,
                         row = 1,
                         col = 1,
                     },

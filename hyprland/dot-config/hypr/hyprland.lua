@@ -24,25 +24,26 @@ EndpointSide = "desc:Xiaomi Corporation Redmi 27 NU 3948623S9134E"
 hl.monitor({
     output = EndpointBuiltin,
     mode = "2560x1600@240",
-    position = "0x0",
+    position = "2050x0",
     -- scale = 1.78125,
-    scale = 1.67,
+    scale = 1.6,
     -- scale = "auto",
 })
 hl.monitor({
     output = EndpointMain,
     -- mode = "1920x1080@160",
     mode = "3840x2160@160",
-    position = "1536x0",
-    scale = 2,
+    position = "0x0",
+    scale = 1.888,
     -- vrr = 2,
 })
-hl.monitor({
-    output = EndpointSide,
-    mode = "3840x2160@60",
-    position = "auto",
-    scale = 1.5,
-})
+-- No longer used.
+-- hl.monitor({
+--     output = EndpointSide,
+--     mode = "3840x2160@60",
+--     position = "auto",
+--     scale = 1.5,
+-- })
 
 
 ---------------------
@@ -74,11 +75,11 @@ hl.config({
         gaps_in          = 5,
         gaps_out         = 10,
 
-        border_size      = 2,
+        border_size      = 1,
 
         col              = {
-            active_border   = { colors = { "rgba(33ccffee)", "rgba(00ff99ee)" }, angle = 45 },
-            inactive_border = "rgba(595959aa)",
+            active_border   = "rgba(2563ebdd)",
+            inactive_border = "rgba(94a3b8aa)",
         },
 
         -- Set to true to enable resizing windows by clicking and dragging on borders and gaps
@@ -101,15 +102,15 @@ hl.config({
 
         shadow           = {
             enabled      = true,
-            range        = 4,
+            range        = 10,
             render_power = 3,
-            color        = 0xee1a1a1a,
+            color        = 0x33111827,
         },
 
         blur             = {
             enabled  = true,
-            size     = 3,
-            passes   = 1,
+            size     = 1,
+            passes   = 4,
             vibrancy = 0.1696,
         },
 
@@ -137,7 +138,8 @@ hl.curve("almostLinear", { type = "bezier", points = { { 0.5, 0.5 }, { 0.75, 1 }
 hl.curve("quick", { type = "bezier", points = { { 0.15, 0 }, { 0.1, 1 } } })
 
 -- Default springs
-hl.curve("easy", { type = "spring", mass = 1, stiffness = 71.2633, dampening = 15.8273644 })
+-- hl.curve("easy", { type = "spring", mass = 1, stiffness = 71.2633, dampening = 15.8273644 })
+hl.curve("easy", { type = "spring", mass = 1, stiffness = 250, dampening = 30 })
 
 hl.animation({ leaf = "global", enabled = true, speed = 10, bezier = "default" })
 hl.animation({ leaf = "border", enabled = true, speed = 5.39, bezier = "easeOutQuint" })
@@ -193,6 +195,7 @@ hl.config({
 hl.config({
     scrolling = {
         fullscreen_on_one_column = true,
+        follow_min_visible = 0.5,
     },
 })
 
@@ -261,3 +264,20 @@ require('user.screenshot')
 require('user.screenrecord')
 require('user.screenpick')
 require('user.workspaces')
+
+-- Frosted top bar and its transparent popup input surface.
+hl.layer_rule({
+    name = "waybar-frosted",
+    match = { namespace = "^waybar$" },
+    blur = true,
+    ignore_alpha = 0.05,
+})
+hl.layer_rule({
+    name = "waybar-status-frosted",
+    match = { namespace = "^waybar-status-popup$" },
+    blur = true,
+    blur_popups = true,
+    xray = false,
+    ignore_alpha = 0.08,
+    no_anim = true,
+})

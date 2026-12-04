@@ -1,0 +1,229 @@
+/* Compact frosted panel. Backdrop blur is configured in Hyprland. */
+
+* {
+    border: none;
+    min-height: 0;
+    font-family: "Cantarell", "Noto Sans CJK SC", "Symbols Nerd Font";
+    font-size: 13px;
+    text-shadow: none;
+}
+
+#workspaces {
+    padding: 0;
+}
+
+#workspaces button.empty {
+    color: #a6a9ae;
+}
+
+#workspaces button:hover {
+    background: #eeedea;
+    color: #454b53;
+}
+
+#workspaces button.urgent {
+    background: #f4e6d8;
+    color: #9b633b;
+}
+
+window#waybar.empty #window {
+    padding: 0;
+    margin: 0;
+    border: none;
+}
+
+#battery:hover {
+    background: #eeedea;
+    color: #383f48;
+}
+
+#network:hover {
+    background: #eeedea;
+    color: #383f48;
+}
+
+#pulseaudio:hover {
+    background: #eeedea;
+    color: #383f48;
+}
+
+#tray:hover {
+    background: #eeedea;
+    color: #383f48;
+}
+
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+}
+
+#network.disconnected {
+    color: #a0a4ab;
+}
+
+#battery.charging {
+    color: #5b7b66;
+}
+
+#battery.plugged {
+    color: #5b7b66;
+}
+
+#battery.warning:not(.charging):not(.plugged) {
+    color: #a5793e;
+}
+
+#battery.critical:not(.charging):not(.plugged) {
+    background: #f3e0dc;
+    color: #a44f46;
+}
+
+tooltip {
+    background: #faf9f7;
+    color: #454b53;
+    border: 1px solid #dedfdd;
+    border-radius: 10px;
+    padding: 8px;
+    box-shadow: 0 3px 8px rgba(33, 39, 48, 0.09);
+}
+
+#tray menu {
+    background: #faf9f7;
+    color: #454b53;
+    border: 1px solid #dedfdd;
+    border-radius: 10px;
+    padding: 8px;
+    box-shadow: 0 3px 8px rgba(33, 39, 48, 0.09);
+}
+
+tooltip label {
+    color: #454b53;
+    font-size: 12px;
+    padding: 3px 5px;
+}
+
+#tray menuitem {
+    padding: 5px 10px;
+    border-radius: 6px;
+}
+
+#tray menuitem:hover {
+    background: #e8edf0;
+}
+
+.modules-center {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    margin: 0;
+    padding: 4px 12px;
+    box-shadow: none;
+}
+
+#workspaces button {
+    min-width: 26px;
+    min-height: 22px;
+    padding: 0 2px;
+    margin: 0 2px;
+    border-radius: 6px;
+    background: transparent;
+    color: #777e87;
+    box-shadow: none;
+    transition: background-color 160ms ease, color 160ms ease;
+}
+
+.modules-left {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    margin: 0;
+    padding: 4px 10px;
+    box-shadow: none;
+}
+
+.modules-right {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    margin: 0;
+    padding: 4px 10px;
+    box-shadow: none;
+}
+
+#battery {
+    min-height: 22px;
+    padding: 0 7px;
+    margin: 0 2px;
+    border-radius: 7px;
+    color: #454b53;
+    transition: background-color 160ms ease, color 160ms ease;
+}
+
+#network {
+    min-height: 22px;
+    padding: 0 7px;
+    margin: 0 2px;
+    border-radius: 7px;
+    color: #454b53;
+    transition: background-color 160ms ease, color 160ms ease;
+}
+
+#tray {
+    min-height: 22px;
+    padding: 0 8px;
+    margin: 0 5px 0 0;
+    border-radius: 0;
+    color: #626973;
+    transition: background-color 160ms ease, color 160ms ease;
+    margin-right: 5px;
+    border-right: 1px solid #e1e2df;
+    border-right-color: #dfe2e5;
+    border: none;
+}
+
+#clock {
+    padding: 0 7px 0 12px;
+    min-height: 22px;
+    color: #383e46;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#window {
+    padding: 0 8px;
+    margin-left: 5px;
+    border-left: 1px solid #dddedc;
+    color: #454b53;
+    font-size: 12px;
+    font-weight: 600;
+    border: none;
+}
+
+#workspaces button.active {
+    background: rgba(90, 111, 135, 0.12);
+    color: #454b53;
+    font-weight: 700;
+}
+
+#pulseaudio {
+    min-height: 22px;
+    padding: 0 7px;
+    margin: 0 2px;
+    border-radius: 7px;
+    color: #454b53;
+    transition: background-color 160ms ease, color 160ms ease;
+    font-size: 15px;
+}
+
+#pulseaudio.muted {
+    color: #9a8580;
+}
+
+window#waybar {
+    background: rgba(242, 246, 251, 0.56);
+    color: #454b53;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.55);
+}

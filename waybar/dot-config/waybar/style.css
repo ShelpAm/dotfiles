@@ -1,182 +1,55 @@
-/* ── Blulco light theme ── */
+/* Compact frosted panel. Backdrop blur is configured in Hyprland. */
+
 * {
     border: none;
+    min-height: 0;
+    font-family: "Cantarell", "Noto Sans CJK SC", "Symbols Nerd Font";
     font-size: 13px;
-    font-family: "Monaspace Neon", "Symbols Nerd Font";
+    text-shadow: none;
 }
 
-window#waybar {
-    background: transparent;
-    margin: 4px 6px 0 6px;
-}
-
-/* ── Module containers ── */
-.modules-left,
-.modules-center,
-.modules-right {
-    border-radius: 22px;
-    margin: 8px 12px 0 12px;
-    padding: 2px 0;
-    background: #f9f9fb;
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04),
-                0 4px 12px rgba(0, 0, 0, 0.03);
-}
-
-.modules-left  { padding-left: 4px; padding-right: 4px; }
-.modules-center { padding-left: 16px; padding-right: 16px; }
-.modules-right { padding-left: 8px; padding-right: 4px; }
-
-/* ── Module item base ── */
-#battery,
-#custom-clipboard,
-#custom-colorpicker,
-#custom-powerDraw,
-#bluetooth,
-#pulseaudio,
-#network,
-#disk,
-#memory,
-#backlight,
-#cpu,
-#temperature,
-#custom-weather,
-#idle_inhibitor,
-#jack,
-#tray,
-#custom-audio,
-#window,
-#workspaces,
-#clock {
-    padding: 1px 7px;
-    margin: 0 1px;
-    color: #383a42;
-    border-radius: 14px;
-    transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
-}
-
-/* ── Workspaces ── */
 #workspaces {
-    padding: 0 2px;
-    margin: 0;
-}
-
-#workspaces button {
     padding: 0;
-    margin: 1px 1px;
-    border-radius: 50%;
-    min-width: 26px;
-    min-height: 26px;
-    color: #b8bcc8;
-    background: transparent;
-    transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
-}
-
-#workspaces button:hover {
-    background: #e6edfa;
-    color: #3b82f6;
-}
-
-#workspaces button.active {
-    background: #3b82f6;
-    color: #ffffff;
-    box-shadow: 0 2px 6px rgba(59, 130, 246, 0.25);
 }
 
 #workspaces button.empty {
-    color: #d8dae0;
+    color: #a6a9ae;
 }
 
-/* ── Window title ── */
-#window {
-    color: #3b82f6;
-    font-weight: 600;
-    font-size: 12.5px;
-    padding: 1px 10px;
-    margin-left: 2px;
-    background: #f0f3f8;
-    border-radius: 14px;
+#workspaces button:hover {
+    background: #eeedea;
+    color: #454b53;
 }
 
-/* ── Clock ── */
-#clock {
-    color: #1e293b;
-    font-weight: 700;
-    font-size: 14px;
-    padding: 1px 10px;
+#workspaces button.urgent {
+    background: #f4e6d8;
+    color: #9b633b;
 }
 
-/* ── Right module hover ── */
-#cpu:hover,
-#memory:hover,
-#disk:hover,
-#temperature:hover,
-#network:hover,
-#battery:hover,
-#tray:hover,
-#custom-audio:hover,
-#window:hover {
-    background: rgba(59, 130, 246, 0.06);
+window#waybar.empty #window {
+    padding: 0;
+    margin: 0;
+    border: none;
 }
 
-/* ── System monitors ── */
-#cpu,
-#memory,
-#disk,
-#temperature {
-    font-size: 12.5px;
-    padding: 1px 7px;
+#battery:hover {
+    background: #eeedea;
+    color: #383f48;
 }
 
-#cpu          { color: #4078f2; }
-#memory       { color: #a855f7; }
-#disk         { color: #0891b2; }
-#temperature  { color: #383a42; }
-
-#temperature.critical {
-    color: #ffffff;
-    background: #d8456c;
-    font-weight: 700;
-    border-radius: 12px;
-    padding: 1px 8px;
+#network:hover {
+    background: #eeedea;
+    color: #383f48;
 }
 
-/* ── Network ── */
-#network {
-    color: #3b82f6;
-    font-size: 12.5px;
+#pulseaudio:hover {
+    background: #eeedea;
+    color: #383f48;
 }
 
-#network.disconnected {
-    color: #b8bcc8;
-}
-
-/* ── Battery ── */
-#battery {
-    font-size: 12.5px;
-}
-
-#battery.charging,
-#battery.plugged {
-    color: #50a14f;
-    font-weight: 600;
-}
-
-#battery.warning:not(.charging) {
-    color: #e5a64b;
-    font-weight: 600;
-}
-
-#battery.critical:not(.charging) {
-    color: #ffffff;
-    background: #d8456c;
-    font-weight: 700;
-    border-radius: 12px;
-    padding: 1px 8px;
-}
-
-/* ── Tray ── */
-#tray {
-    padding: 1px 4px;
+#tray:hover {
+    background: #eeedea;
+    color: #383f48;
 }
 
 #tray > .passive {
@@ -187,52 +60,223 @@ window#waybar {
     -gtk-icon-effect: highlight;
 }
 
-#tray menu {
-    background: #ffffff;
-    border: 1px solid #e1e4e9;
-    border-radius: 12px;
-    padding: 6px;
+#network.disconnected {
+    color: #a0a4ab;
 }
 
-#tray menuitem {
-    border-radius: 8px;
-    padding: 4px 8px;
+#battery.charging {
+    color: #5b7b66;
 }
 
-#tray menuitem:hover {
-    background: #e6edfa;
+#battery.plugged {
+    color: #5b7b66;
 }
 
-/* ── Audio ── */
-#custom-audio {
-    font-size: 12.5px;
+#battery.warning:not(.charging):not(.plugged) {
+    color: #a5793e;
 }
 
-#custom-audio.muted {
-    color: #d8456c;
-    font-weight: 600;
+#battery.critical:not(.charging):not(.plugged) {
+    background: #f3e0dc;
+    color: #a44f46;
 }
 
-/* ── Tooltips ── */
 tooltip {
-    background: #ffffff;
-    border: 1px solid #e1e4e9;
+    background: rgba(246, 248, 252, 0.88);
+    color: #454b53;
+    border: 1px solid rgba(45, 55, 70, 0.24);
     border-radius: 14px;
-    padding: 10px 14px;
-    text-shadow: none;
+    padding: 8px;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.68), 0 5px 12px rgba(20, 28, 40, 0.16);
+}
+
+#tray menu {
+    background: rgba(246, 248, 252, 0.88);
+    color: #454b53;
+    border: 1px solid rgba(45, 55, 70, 0.24);
+    border-radius: 14px;
+    padding: 8px;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.68), 0 5px 12px rgba(20, 28, 40, 0.16);
 }
 
 tooltip label {
-    color: #383a42;
+    color: #454b53;
     font-size: 12px;
-    text-shadow: none;
+    padding: 3px 5px;
 }
 
-/* ── Right module spacing ── */
-.modules-right > * {
-    margin-right: 4px;
+#tray menuitem {
+    padding: 5px 10px;
+    border-radius: 6px;
 }
 
-.modules-right > *:last-child {
-    margin-right: 0;
+#tray menuitem:hover {
+    background: #e8edf0;
 }
+
+.modules-center {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    margin: 0;
+    padding: 4px 12px;
+    box-shadow: none;
+}
+
+#workspaces button {
+    min-width: 26px;
+    min-height: 22px;
+    padding: 0 2px;
+    margin: 0 2px;
+    border-radius: 6px;
+    background: transparent;
+    color: #777e87;
+    box-shadow: none;
+    transition: background-color 160ms ease, color 160ms ease;
+}
+
+.modules-left {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    margin: 0;
+    padding: 4px 10px;
+    box-shadow: none;
+}
+
+.modules-right {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    margin: 0;
+    padding: 4px 10px;
+    box-shadow: none;
+}
+
+#battery {
+    min-height: 22px;
+
+
+    border-radius: 7px;
+    color: #454b53;
+    transition: background-color 160ms ease, color 160ms ease;
+    padding: 0 4px;
+    margin: 0 1px;
+    font-weight: 400;
+    font-size: 14px;
+    min-width: 20px;
+}
+
+#network {
+    min-height: 22px;
+
+
+    border-radius: 7px;
+    color: #454b53;
+    transition: background-color 160ms ease, color 160ms ease;
+    padding: 0 4px;
+    margin: 0 1px;
+    font-weight: 400;
+    font-size: 14px;
+    min-width: 20px;
+}
+
+#tray {
+    min-height: 22px;
+
+
+    border-radius: 0;
+    color: #626973;
+    transition: background-color 160ms ease, color 160ms ease;
+
+    border-right: 1px solid #e1e2df;
+    border-right-color: #dfe2e5;
+    border: none;
+    padding: 0 4px;
+    margin: 0 1px;
+    font-weight: 400;
+}
+
+#clock {
+    min-height: 22px;
+    color: #383e46;
+
+
+    padding: 0 4px;
+    margin: 0 1px;
+    font-weight: 400;
+}
+
+#window {
+    padding: 0 8px;
+    margin-left: 5px;
+    border-left: 1px solid #dddedc;
+    color: #454b53;
+    font-size: 12px;
+    font-weight: 600;
+    border: none;
+}
+
+#workspaces button.active {
+    background: rgba(90, 111, 135, 0.12);
+    color: #454b53;
+    font-weight: 700;
+}
+
+#pulseaudio {
+    min-height: 22px;
+
+
+    border-radius: 7px;
+    color: #454b53;
+    transition: background-color 160ms ease, color 160ms ease;
+
+    padding: 0 4px;
+    margin: 0 1px;
+    font-weight: 400;
+    font-size: 14px;
+    min-width: 20px;
+}
+
+window#waybar {
+    background: rgba(242, 246, 251, 0.56);
+    color: #454b53;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.55);
+}
+
+/* Equal-size status glyphs keep spacing stable across state changes. */
+#pulseaudio, #network, #battery {
+    font-family: "Symbols Nerd Font Mono", monospace;
+
+    padding: 0 4px;
+    margin: 0 1px;
+    font-weight: 400;
+    font-size: 14px;
+    min-width: 20px;
+}
+#battery {
+    font-family: "Symbols Nerd Font Mono", monospace;
+
+
+    padding: 0 4px;
+    margin: 0 1px;
+    font-weight: 400;
+    font-size: 14px;
+    min-width: 20px;
+}
+
+/* One highlight treatment for workspaces and status controls. */
+#workspaces button:hover,
+#workspaces button.active,
+#pulseaudio:hover,
+#network:hover,
+#battery:hover,
+#tray:hover,
+#clock:hover,
+#tray menuitem:hover {
+    background: rgba(90, 111, 135, 0.12);
+    color: #454b53;
+}
+#clock, #tray { border-radius: 6px; }
+/* The window module displays the current application. */
+#window:hover { background: transparent; }

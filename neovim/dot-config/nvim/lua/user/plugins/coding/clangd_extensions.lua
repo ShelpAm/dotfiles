@@ -55,7 +55,7 @@ return {
                 },
             })
 
-            local keymaps = require('user.core.keymaps')
+            local keymaps = require('user.keymaps')
             keymaps.map('n', '<F2>', '<Cmd>ClangdSwitchSourceHeader<CR>', { desc = 'Switch Source Header' })
         end
     }

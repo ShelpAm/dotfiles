@@ -8,6 +8,7 @@ return {
         -- "--header-insertion-decorators",
         -- "--print-options",
         "--log=error",
+        "--clang-tidy",
         -- "--log=info",
         -- "--log=verbose",
         -- "--experimental-modules-support", -- Leads to crash when no compile_commands.json exists.

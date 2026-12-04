@@ -1,0 +1,124 @@
+{
+  "layer": "top",
+  "position": "top",
+  "modules-left": [
+    "hyprland/workspaces",
+    "hyprland/window"
+  ],
+  "modules-center": [],
+  "modules-right": [
+    "tray",
+    "pulseaudio",
+    "network",
+    "battery",
+    "clock"
+  ],
+  "reload_style_on_change": true,
+  "hyprland/workspaces": {
+    "cursor": 68,
+    "format": "{icon}",
+    "format-icons": {
+      "1": "1",
+      "2": "2",
+      "3": "3",
+      "4": "4",
+      "5": "5",
+      "6": "6",
+      "default": ""
+    },
+    "persistent-workspaces": {
+      "*": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "on-click": "activate"
+  },
+  "hyprland/window": {
+    "cursor": 68,
+    "format": "{class}",
+    "rewrite": {
+      "(.*) - Mozilla Firefox": "🌎 $1",
+      "org.telegram.desktop": "> [$1]",
+      "org.gnome.Nautilus": "> [$1]",
+      "(.*) - zsh": "> [$1]"
+    }
+  },
+  "tray": {
+    "cursor": 68,
+    "icon-size": 14,
+    "spacing": 10
+  },
+  "pulseaudio": {
+    "cursor": 68,
+    "format": "{icon}",
+    "format-muted": "󰝟",
+    "format-icons": [
+      "󰕿",
+      "󰖀",
+      "󰕾"
+    ],
+    "tooltip-format": "{icon} {volume}%",
+    "scroll-step": 5,
+    "on-click": "python3 ~/.config/waybar/scripts/status-popup.py audio",
+    "min-length": 2,
+    "max-length": 2,
+    "align": 0.5
+  },
+  "network": {
+    "cursor": 68,
+    "format-wifi": "",
+    "format-ethernet": "󰈀",
+    "format-disconnected": "󱐅",
+    "tooltip-format": "{ipaddr}",
+    "tooltip-format-wifi": "{essid} ({signalStrength}%)  | {ipaddr}",
+    "tooltip-format-ethernet": "{bandwidthTotalBytes}",
+    "on-click": "python3 ~/.config/waybar/scripts/status-popup.py wifi",
+    "min-length": 2,
+    "max-length": 2,
+    "align": 0.5
+  },
+  "battery": {
+    "cursor": 68,
+    "interval": 1,
+    "states": {
+      "good": 95,
+      "warning": 30,
+      "critical": 20
+    },
+    "tooltip": true,
+    "format": "{capacity:3}% {icon}",
+    "format-time": "{H}h {M}min",
+    "format-charging": "{capacity:3}% {icon}",
+    "format-plugged": "{capacity:3}% 󰠠",
+    "format-icons": [
+      "󰪞",
+      "󰪟",
+      "󰪠",
+      "󰪡",
+      "󰪢",
+      "󰪣",
+      "󰪤",
+      "󰪥"
+    ],
+    "tooltip-format": "{time}",
+    "min-length": 7,
+    "max-length": 7,
+    "align": 1
+  },
+  "clock": {
+    "cursor": 68,
+    "format": "{:%x  %a  %H:%M}",
+    "interval": 1,
+    "tooltip-format": "\n<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
+    "calendar-weeks-pos": "right",
+    "today-format": "<span color='#7645AD'><b><u>{}</u></b></span>",
+    "format-calendar": "<span color='#aeaeae'><b>{}</b></span>",
+    "format-calendar-weeks": "<span color='#aeaeae'><b>W{:%V}</b></span>",
+    "format-calendar-weekdays": "<span color='#aeaeae'><b>{}</b></span>"
+  }
+}

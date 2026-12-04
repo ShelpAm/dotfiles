@@ -1,8 +1,7 @@
 local M = {}
 
--- defines mapleader
 vim.g.mapleader = ' '
-vim.g.localmapleader = ' '
+vim.g.maplocalleader = ' '
 
 local keymap = vim.keymap
 
@@ -45,7 +44,7 @@ map('n', '[b', '<Cmd>bp<CR>', { desc = 'Prev buffer' })
 map('n', ']b', '<Cmd>bn<CR>', { desc = 'Next buffer' })
 
 -- Buffer
-map('n', '<Leader>bd', '<Cmd>bd<CR>')
+map('n', '<Leader>bd', '<Cmd>bd<CR>', { desc = '[B]uffer [D]elete' })
 
 -- Move Lines
 map('n', '<A-j>', '<Cmd>m .+1<CR>==', { desc = 'Move down' })
@@ -57,10 +56,12 @@ map('i', '<A-k>', '<Esc><Cmd>m .-2<CR>==gi', { desc = 'Move up' })
 -- map('v', '<A-k>', ':m "<-2<CR>gv=gv', { desc = 'Move up' })
 
 -- See `:help vim.diagnostic.*` for documentation on any of the below functions
-map('n', '<Leader>d', vim.diagnostic.open_float)
-map('n', '[d', vim.diagnostic.goto_prev)
-map('n', ']d', vim.diagnostic.goto_next)
-map('n', '<Leader>q', vim.diagnostic.setloclist)
+map('n', '<Leader>d', function(_, bufnr)
+    vim.diagnostic.open_float({ bufnr = bufnr, scope = 'cursor', focus = false })
+end)
+map('n', '[d', function() vim.diagnostic.jump({ count = -1, float = true }) end)
+map('n', ']d', function() vim.diagnostic.jump({ count = 1, float = true }) end)
+map('n', '<Leader>q', vim.diagnostic.setloclist, { desc = 'Show diagnostic window' })
 
 map('n', '<Leader>ts', '<Cmd>set spell!<CR>', { desc = '[T]oggle [S]pelling check' })
 map('n', '<Leader>th', '<Cmd>set hlsearch!<CR>', { desc = '[T]oggle [H]lsearch' })
